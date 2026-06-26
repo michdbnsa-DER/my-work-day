@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>@@PREFIX@@.catchup</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@@BASH@@</string>
+    <string>@@REPO@@/bin/journal.sh</string>
+    <string>catchup</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>@@HOME@@/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key>
+    <string>@@HOME@@</string>
+  </dict>
+  <!-- Scope claude's workspace to this small repo so it doesn't scan $HOME / and trip
+       macOS TCC by walking into ~/Music, ~/Pictures, etc. -->
+  <key>WorkingDirectory</key>
+  <string>@@REPO@@</string>
+  <!-- Run at login/boot (catches up after the laptop was off) ... -->
+  <key>RunAtLoad</key>
+  <true/>
+  <!-- ... and at 00:00 to finalise the day that just ended (captures late-night work). If asleep
+       at midnight, launchd runs it once on wake; the login run also re-finalises yesterday, so a
+       machine off at midnight still gets the prior day written on next boot. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>0</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>@@JDIR@@/logs/catchup.log</string>
+  <key>StandardErrorPath</key>
+  <string>@@JDIR@@/logs/catchup.log</string>
+</dict>
+</plist>

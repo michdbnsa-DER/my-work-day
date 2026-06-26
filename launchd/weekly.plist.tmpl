@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>@@PREFIX@@.weekly</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@@BASH@@</string>
+    <string>@@REPO@@/bin/journal.sh</string>
+    <string>weekly</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>@@HOME@@/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key>
+    <string>@@HOME@@</string>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>@@REPO@@</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>5</integer>
+    <key>Hour</key>
+    <integer>17</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>@@JDIR@@/logs/weekly.log</string>
+  <key>StandardErrorPath</key>
+  <string>@@JDIR@@/logs/weekly.log</string>
+</dict>
+</plist>
